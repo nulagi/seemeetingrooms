@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="refresh" content="900">
-    <title>Meeting Room Schedule — Monday, November 30, 2026</title>
+    <title>Meeting Room Schedule — Tuesday, December 01, 2026</title>
     <style>
         :root {
             --room-col-width: clamp(320px, 16vw, 500px);
@@ -14,8 +14,8 @@
             margin: 0;
             padding: 0;
             overflow: hidden;
-            background-color: #f1f5f9;
-            color: #0f172a;
+            background: radial-gradient(circle at top, #131b26 0%, #070b10 100%);
+            color: #f1f5f9;
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             box-sizing: border-box;
         }
@@ -28,38 +28,102 @@
             justify-content: center;
             align-items: center;
             overflow: hidden;
+            position: relative;
         }
         .wrapper {
             width: 100%;
             height: 100%;
-            transform: translate(-3px, 3px);
-            background: #ffffff;
+            transform: translate(-2px, 3px);
+            background: #111822;
             padding: 18px 26px;
             border-radius: 12px;
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
-            border: 1.5px solid #cbd5e1;
-            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.07);
+            border: 1.5px solid #2a3a4e;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+            position: relative;
+            z-index: 2;
+        }
+        /* Fairy Lights Border */
+        .fairy-lights-frame {
+            position: absolute;
+            inset: -8px;
+            pointer-events: none;
+            z-index: 20;
+        }
+        .fairy-bulb {
+            position: absolute;
+            width: 10px;
+            height: 14px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            transform: translate(-50%, -50%);
+            animation: twinkle var(--twinkle-dur, 3.2s) ease-in-out infinite alternate;
+            animation-delay: var(--twinkle-delay, 0s);
+        }
+        .fairy-bulb::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 3px;
+            width: 4px;
+            height: 4px;
+            background: #1e293b;
+            border-radius: 1px;
+        }
+        .fairy-bulb.red {
+            background: #ff4d4d;
+            box-shadow: 0 0 8px 2px rgba(239, 68, 68, 0.75);
+        }
+        .fairy-bulb.green {
+            background: #22c55e;
+            box-shadow: 0 0 8px 2px rgba(34, 197, 94, 0.75);
+        }
+        .fairy-bulb.gold {
+            background: #fbbf24;
+            box-shadow: 0 0 8px 2px rgba(251, 191, 36, 0.75);
+        }
+        @keyframes twinkle {
+            0%   { opacity: 0.35; transform: translate(-50%, -50%) scale(0.9); }
+            100% { opacity: 1.0;  transform: translate(-50%, -50%) scale(1.08); }
+        }
+        /* Falling Snow & Santa Canvas */
+        #festive-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 15;
+        }
+        #santa-sleigh {
+            position: fixed;
+            top: 7%;
+            left: -480px;
+            width: clamp(260px, 20vw, 440px);
+            pointer-events: none;
+            z-index: 16;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
+            will-change: transform, top;
         }
         .header-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 14px;
-            border-bottom: 2px solid #e2e8f0;
+            border-bottom: 2px solid #263547;
             padding-bottom: 12px;
             flex-shrink: 0;
         }
         h1 {
             font-size: clamp(32px, 2.3vw, 70px);
             margin: 0 0 4px 0;
-            color: #0f172a;
+            color: #f8fafc;
             letter-spacing: -0.01em;
             line-height: 1.08;
         }
         .sub {
-            color: #334155;
+            color: #4ade80;
             font-size: clamp(22px, 1.5vw, 46px);
             font-weight: 700;
             line-height: 1.15;
@@ -71,35 +135,36 @@
         }
         .generated-stamp {
             font-size: clamp(16px, 0.95vw, 28px);
-            color: #64748b;
+            color: #94a3b8;
             font-weight: 600;
         }
         .clock {
-            background: #f8fafc;
-            border: 2px solid #cbd5e1;
+            background: #1a0f12;
+            border: 2px solid #991b1b;
             padding: 8px 24px;
             border-radius: 8px;
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
             font-size: clamp(28px, 1.95vw, 60px);
             font-weight: 700;
-            color: #1e293b;
+            color: #fca5a5;
             line-height: 1.1;
+            box-shadow: inset 0 0 12px rgba(220, 38, 38, 0.25);
         }
         .schedule-grid {
             flex: 1;
             display: flex;
             flex-direction: column;
             min-height: 0;
-            border: 2px solid #94a3b8;
+            border: 2px solid #2f4156;
             border-radius: 8px;
             overflow: hidden;
-            background: #F5F5F5;
+            background: #0d131c;
         }
         .timeline-header-row {
             display: grid;
             grid-template-columns: var(--room-col-width) 1fr;
-            background: #e2e8f0;
-            border-bottom: 2px solid #94a3b8;
+            background: #17212e;
+            border-bottom: 2px solid #2f4156;
             height: clamp(50px, 4vh, 78px);
             flex-shrink: 0;
         }
@@ -110,9 +175,9 @@
             padding-right: 18px;
             font-weight: 700;
             font-size: clamp(20px, 1.15vw, 35px);
-            color: #334155;
-            border-right: 2px solid #94a3b8;
-            background: #e2e8f0;
+            color: #f87171;
+            border-right: 2px solid #2f4156;
+            background: #17212e;
         }
         .hours-header-track {
             display: grid;
@@ -120,13 +185,13 @@
             position: relative;
         }
         .hour-header {
-            border-left: 1.5px solid #cbd5e1;
+            border-left: 1.5px solid #263547;
             display: flex;
             align-items: center;
             padding-left: 10px;
             font-size: clamp(20px, 1.25vw, 38px);
             font-weight: 700;
-            color: #1e293b;
+            color: #e2e8f0;
             box-sizing: border-box;
         }
         .hour-header:first-child {
@@ -139,7 +204,7 @@
             transform: translateY(-50%);
             font-size: clamp(20px, 1.25vw, 38px);
             font-weight: 700;
-            color: #1e293b;
+            color: #e2e8f0;
         }
         .rooms-body {
             flex: 1;
@@ -152,7 +217,7 @@
             flex: 1;
             display: grid;
             grid-template-columns: var(--room-col-width) 1fr;
-            border-bottom: 1.5px dashed #cbd5e1;
+            border-bottom: 1.5px dashed #243344;
             min-height: 0;
             position: relative;
         }
@@ -160,8 +225,8 @@
             border-bottom: none;
         }
         .room-label {
-            background: #ffffff;
-            border-right: 2px solid #94a3b8;
+            background: #131c27;
+            border-right: 2px solid #2f4156;
             padding: 4px 18px;
             display: flex;
             flex-direction: column;
@@ -174,12 +239,12 @@
         .room-name {
             font-weight: 800;
             font-size: clamp(22px, 1.35vw, 42px);
-            color: #0f172a;
+            color: #f8fafc;
             line-height: 1.12;
         }
         .room-sub {
             font-size: clamp(17px, 1.0vw, 30px);
-            color: #475569;
+            color: #94a3b8;
             font-weight: 600;
             line-height: 1.15;
             margin-top: 2px;
@@ -198,7 +263,7 @@
             z-index: 2;
         }
         .hour-grid-col {
-            border-left: 1.5px solid #cbd5e1;
+            border-left: 1.5px solid #1f2d3d;
             height: 100%;
         }
         .hour-grid-col:first-child {
@@ -208,7 +273,7 @@
             position: absolute;
             top: 3px;
             bottom: 3px;
-            border: 2px solid #333333;
+            border: 2px solid #475569;
             border-left-width: 7px;
             border-radius: 6px;
             padding: 4px 8px;
@@ -220,7 +285,7 @@
             align-items: center;
             text-align: center;
             z-index: 3;
-            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
         }
         .ev-summary {
             font-weight: 700;
@@ -244,7 +309,7 @@
         .ev-organizer {
             font-size: clamp(14px, 0.6vw, 18px);
             font-weight: 600;
-            color: #ffffff;
+            color: #e2e8f0;
             margin-top: 2px;
             white-space: nowrap;
             overflow: hidden;
@@ -258,15 +323,16 @@
             bottom: 0;
             left: var(--room-col-width);
             width: 0;
-            background-color: #E0E0E0;
-            opacity: 0.8;
+            background-color: #05080c;
+            opacity: 0.72;
             z-index: 1;
             pointer-events: none;
             display: none;
+            border-right: 2px dashed rgba(248, 113, 113, 0.45);
         }
         .loading-overlay {
             flex: 1;
-            background: #CCCCCC;
+            background: #131c27;
             border-radius: 8px;
             display: flex;
             justify-content: center;
@@ -275,7 +341,7 @@
         .loading-text {
             font-size: clamp(56px, 5vw, 150px);
             font-weight: 800;
-            color: #444444;
+            color: #94a3b8;
             letter-spacing: 0.05em;
         }
     </style>
@@ -345,9 +411,139 @@
             }
         }
 
+        /* Build Subtle Twinkling Fairy Lights Around the Dashboard Perimeter */
+        function initFairyLights() {
+            const container = document.getElementById('fairy-lights-frame');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const colors = ['red', 'green', 'gold', 'red', 'green'];
+            const topCount = 34;
+            const sideCount = 18;
+            let idx = 0;
+
+            function addBulb(leftPct, topPct, angleDeg) {
+                const bulb = document.createElement('div');
+                bulb.className = `fairy-bulb ${colors[idx % colors.length]}`;
+                bulb.style.left = `${leftPct}%`;
+                bulb.style.top = `${topPct}%`;
+                bulb.style.setProperty('--twinkle-dur', `${2.4 + (idx % 5) * 0.45}s`);
+                bulb.style.setProperty('--twinkle-delay', `${(idx * 0.37) % 3.5}s`);
+                container.appendChild(bulb);
+                idx++;
+            }
+
+            // Top and Bottom edges
+            for (let i = 1; i < topCount; i++) {
+                const pct = (i / topCount) * 100;
+                addBulb(pct, 0, 180);
+                addBulb(pct, 100, 0);
+            }
+            // Left and Right edges
+            for (let j = 1; j < sideCount; j++) {
+                const pct = (j / sideCount) * 100;
+                addBulb(0, pct, 90);
+                addBulb(100, pct, -90);
+            }
+        }
+
+        /* Gentle Falling Snow */
+        function initSnow() {
+            const canvas = document.getElementById('festive-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const flakeCount = 85;
+            const flakes = Array.from({ length: flakeCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: 1.5 + Math.random() * 3.2,
+                speedY: 0.45 + Math.random() * 1.1,
+                drift: (Math.random() - 0.5) * 0.45,
+                phase: Math.random() * Math.PI * 2,
+                opacity: 0.35 + Math.random() * 0.5
+            }));
+
+            function animateSnow() {
+                ctx.clearRect(0, 0, width, height);
+                for (const f of flakes) {
+                    f.phase += 0.015;
+                    f.y += f.speedY;
+                    f.x += f.drift + Math.sin(f.phase) * 0.35;
+
+                    if (f.y > height + 10) {
+                        f.y = -10;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 10) f.x = -10;
+                    if (f.x < -10) f.x = width + 10;
+
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(241, 245, 249, ${f.opacity})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(animateSnow);
+            }
+            animateSnow();
+        }
+
+        /* Occasional Santa Claus in a Sleigh (Triggers Immediately on Load, Then Periodically) */
+        function initSantaFlyby() {
+            const santa = document.getElementById('santa-sleigh');
+            if (!santa) return;
+
+            let flying = false;
+
+            function launchSanta() {
+                if (flying) return;
+                flying = true;
+
+                const startY = 4 + Math.random() * 16; // Top 4% to 20% of viewport
+                santa.style.top = `${startY}%`;
+
+                const totalDistance = window.innerWidth + 950;
+                const durationMs = 13500;
+                const startTime = performance.now();
+
+                function step(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / durationMs, 1);
+                    const x = progress * totalDistance;
+                    const bobY = Math.sin(progress * Math.PI * 6) * 14;
+
+                    santa.style.transform = `translate(${x}px, ${bobY}px)`;
+
+                    if (progress < 1) {
+                        requestAnimationFrame(step);
+                    } else {
+                        flying = false;
+                        santa.style.transform = 'translate(0px, 0px)';
+                        // Schedule next flyby randomly between 2.5 and 5 minutes
+                        const nextDelayMs = (150 + Math.random() * 150) * 1000;
+                        setTimeout(launchSanta, nextDelayMs);
+                    }
+                }
+                requestAnimationFrame(step);
+            }
+
+            // Launch immediately on page load for instant testing/verification
+            setTimeout(launchSanta, 600);
+        }
+
         function onPageReady() {
             updateClockAndTimeline();
             fitEventText();
+            initFairyLights();
+            initSnow();
+            initSantaFlyby();
         }
 
         setInterval(updateClockAndTimeline, 1000);
@@ -357,15 +553,71 @@
     </script>
 </head>
 <body>
+    <canvas id="festive-canvas"></canvas>
+
+    <!-- Santa & Reindeer Sleigh Silhouette SVG -->
+    <div id="santa-sleigh" aria-hidden="true">
+        <svg viewBox="0 0 540 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Reins -->
+            <path d="M165 88 Q 265 98 365 82" stroke="#fbbf24" stroke-width="2" fill="none" opacity="0.85"/>
+            <path d="M165 92 Q 335 102 455 82" stroke="#fbbf24" stroke-width="1.6" fill="none" opacity="0.7"/>
+
+            <!-- Sleigh Runners & Body -->
+            <path d="M25 128 Q 95 135 175 126 Q 192 123 195 112" stroke="#fbbf24" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <line x1="65" y1="112" x2="60" y2="128" stroke="#fbbf24" stroke-width="3.5"/>
+            <line x1="135" y1="112" x2="140" y2="127" stroke="#fbbf24" stroke-width="3.5"/>
+            <path d="M35 80 C 42 114, 155 118, 175 94 L 165 82 C 135 96, 75 92, 52 72 Z" fill="#dc2626" stroke="#fbbf24" stroke-width="2.5"/>
+
+            <!-- Gift Sack -->
+            <circle cx="72" cy="74" r="18" fill="#15803d"/>
+            <rect x="82" y="60" width="14" height="14" rx="2" fill="#eab308" transform="rotate(-12 82 60)"/>
+
+            <!-- Santa Claus -->
+            <circle cx="118" cy="72" r="15" fill="#dc2626"/>
+            <circle cx="122" cy="54" r="9" fill="#fed7aa"/>
+            <!-- Beard -->
+            <path d="M118 56 Q 133 60 126 70 Q 116 68 118 56 Z" fill="#ffffff"/>
+            <!-- Santa Hat -->
+            <path d="M113 48 Q 122 34 134 45 L 113 49 Z" fill="#dc2626"/>
+            <circle cx="111" cy="49" r="3.5" fill="#ffffff"/>
+            <!-- Waving Arm -->
+            <path d="M126 68 L 144 54" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+
+            <!-- Rear Reindeer -->
+            <g transform="translate(345, 58)">
+                <ellipse cx="32" cy="28" rx="22" ry="10" fill="#92400e"/>
+                <path d="M46 24 L 56 8 L 68 10 L 66 17 L 54 18 L 48 28 Z" fill="#92400e"/>
+                <!-- Antlers -->
+                <path d="M56 8 L 52 -4 M54 2 L 48 -1 M58 7 L 62 -3" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+                <!-- Legs -->
+                <path d="M18 35 L 8 52 M24 36 L 20 54 M42 35 L 52 50 M47 33 L 60 46" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- Lead Reindeer (Rudolph) -->
+            <g transform="translate(445, 52)">
+                <ellipse cx="32" cy="28" rx="22" ry="10" fill="#92400e"/>
+                <path d="M46 24 L 56 8 L 68 10 L 66 17 L 54 18 L 48 28 Z" fill="#92400e"/>
+                <!-- Antlers -->
+                <path d="M56 8 L 52 -4 M54 2 L 48 -1 M58 7 L 62 -3" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+                <!-- Legs -->
+                <path d="M18 35 L 8 52 M24 36 L 20 54 M42 35 L 52 50 M47 33 L 60 46" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Glowing Red Nose -->
+                <circle cx="69" cy="13" r="4" fill="#ef4444"/>
+                <circle cx="69" cy="13" r="8" fill="#ef4444" opacity="0.45"/>
+            </g>
+        </svg>
+    </div>
+
     <div class="screen-buffer">
         <div class="wrapper">
+            <div class="fairy-lights-frame" id="fairy-lights-frame"></div>
             <div class="header-container">
                 <div>
                     <h1>Meeting Room Schedule</h1>
-                    <div class="sub">Monday, November 30, 2026</div>
+                    <div class="sub">Tuesday, December 01, 2026</div>
                 </div>
                 <div class="header-right">
-                    <div class="generated-stamp">Generated at 16:35 on 30 November 2026</div>
+                    <div class="generated-stamp">Generated at 09:35 on 01 December 2026</div>
                     <div id="live-clock" class="clock">00:00:00</div>
                 </div>
             </div>
@@ -389,6 +641,13 @@
             <div class="room-timeline">
                 <div class="grid-lines"><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div></div>
                 
+            <div class="event-block" 
+                 style="left: calc(10.0000% + 3px); width: calc(70.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="No Title (09:00–16:00) — Ruth Green">
+                <div class="ev-summary">No Title</div>
+                <div class="ev-organizer">(Ruth Green)</div>
+            </div>
+            
             </div>
         </div>
         
@@ -400,11 +659,25 @@
             <div class="room-timeline">
                 <div class="grid-lines"><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div></div>
                 
+            <div class="event-block compact-event" 
+                 style="left: calc(15.0000% + 3px); width: calc(5.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="Cumulus (09:30–10:00) — Douglas Parker">
+                <div class="ev-summary">Cumulus</div>
+                
+            </div>
+            
             <div class="event-block" 
-                 style="left: calc(50.0000% + 3px); width: calc(45.0000% - 6px); background-color: #ABBC9F; border-color: #839676; border-left-color: #637556;"
-                 title="Viva (13:00–17:30) — Juliane Schwednike">
-                <div class="ev-summary">Viva</div>
-                <div class="ev-organizer">(Juliane Schwednike)</div>
+                 style="left: calc(20.0000% + 3px); width: calc(10.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="Regular Catch Up (10:00–11:00) — Yue Chen">
+                <div class="ev-summary">Regular Catch Up</div>
+                <div class="ev-organizer">(Yue Chen)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(30.0000% + 3px); width: calc(65.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="John Condon PhD Viva (11:00–17:30) — Timothy Wright">
+                <div class="ev-summary">John Condon PhD Viva</div>
+                <div class="ev-organizer">(Timothy Wright)</div>
             </div>
             
             </div>
@@ -418,6 +691,13 @@
             <div class="room-timeline">
                 <div class="grid-lines"><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div></div>
                 
+            <div class="event-block" 
+                 style="left: calc(5.0000% + 3px); width: calc(80.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="Ambrosia meeting (08:30–16:30) — Maria Chara Karypidou">
+                <div class="ev-summary">Ambrosia meeting</div>
+                <div class="ev-organizer">(Maria Chara Karypidou)</div>
+            </div>
+            
             </div>
         </div>
         
@@ -430,9 +710,9 @@
                 <div class="grid-lines"><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div></div>
                 
             <div class="event-block" 
-                 style="left: calc(80.0000% + 3px); width: calc(10.0000% - 6px); background-color: #ABBC9F; border-color: #839676; border-left-color: #637556;"
-                 title="Hogg Group Meeting (16:00–17:00) — Anna Hogg">
-                <div class="ev-summary">Hogg Group Meeting</div>
+                 style="left: calc(0.0000% + 3px); width: calc(100.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="Arctex Project meeting (08:00–18:00) — Anna Hogg">
+                <div class="ev-summary">Arctex Project meeting</div>
                 <div class="ev-organizer">(Anna Hogg)</div>
             </div>
             
@@ -447,6 +727,34 @@
             <div class="room-timeline">
                 <div class="grid-lines"><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div></div>
                 
+            <div class="event-block" 
+                 style="left: calc(10.0000% + 3px); width: calc(30.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="GFEI Exec Meeting (09:00–12:00) — Valerie Stephenson-Lewis">
+                <div class="ev-summary">GFEI Exec Meeting</div>
+                <div class="ev-organizer">(Valerie Stephenson-Lewis)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(50.0000% + 3px); width: calc(20.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="MSc Engineering Geology IAB presentations (13:00–15:00) — Ryan Kromer">
+                <div class="ev-summary">MSc Engineering Geology IAB presentations</div>
+                <div class="ev-organizer">(Ryan Kromer)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(70.0000% + 3px); width: calc(10.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="CHUG monthly (15:00–16:00) — Mark Richardson">
+                <div class="ev-summary">CHUG monthly</div>
+                <div class="ev-organizer">(Mark Richardson)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(80.0000% + 3px); width: calc(10.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="BAG (16:00–17:00) — Francesca  Darvill">
+                <div class="ev-summary">BAG</div>
+                <div class="ev-organizer">(Francesca  Darvill)</div>
+            </div>
+            
             </div>
         </div>
         
@@ -458,6 +766,13 @@
             <div class="room-timeline">
                 <div class="grid-lines"><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div></div>
                 
+            <div class="event-block" 
+                 style="left: calc(60.0000% + 3px); width: calc(10.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="Supervision meeting (SOCRATES) (14:00–15:00) — Amar Mistry">
+                <div class="ev-summary">Supervision meeting (SOCRATES)</div>
+                <div class="ev-organizer">(Amar Mistry)</div>
+            </div>
+            
             </div>
         </div>
         
@@ -469,11 +784,32 @@
             <div class="room-timeline">
                 <div class="grid-lines"><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div></div>
                 
+            <div class="event-block compact-event" 
+                 style="left: calc(25.0000% + 3px); width: calc(5.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="Online meeting (10:30–11:00) — Rebecca Court">
+                <div class="ev-summary">Online meeting</div>
+                
+            </div>
+            
             <div class="event-block" 
-                 style="left: calc(80.0000% + 3px); width: calc(15.0000% - 6px); background-color: #CE9E8D; border-color: #a87462; border-left-color: #8c5846;"
-                 title="Online Meeting (16:00–17:30) — Yuhang Dai">
-                <div class="ev-summary">Online Meeting</div>
-                <div class="ev-organizer">(Yuhang Dai)</div>
+                 style="left: calc(30.0000% + 3px); width: calc(10.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="Student Development Coaching session (11:00–12:00) — Alex Chelegeer">
+                <div class="ev-summary">Student Development Coaching session</div>
+                <div class="ev-organizer">(Alex Chelegeer)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(50.0000% + 3px); width: calc(10.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="EDRC Steel Meeting (13:00–14:00) — Alice Garvey">
+                <div class="ev-summary">EDRC Steel Meeting</div>
+                <div class="ev-organizer">(Alice Garvey)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(60.0000% + 3px); width: calc(25.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="SoEE Careers Meeting (14:00–16:30) — Rachel Sulich">
+                <div class="ev-summary">SoEE Careers Meeting</div>
+                <div class="ev-organizer">(Rachel Sulich)</div>
             </div>
             
             </div>
@@ -487,6 +823,34 @@
             <div class="room-timeline">
                 <div class="grid-lines"><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div></div>
                 
+            <div class="event-block" 
+                 style="left: calc(30.0000% + 3px); width: calc(10.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="Commissions Team (11:00–12:00) — Jane Stanbury">
+                <div class="ev-summary">Commissions Team</div>
+                <div class="ev-organizer">(Jane Stanbury)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(50.0000% + 3px); width: calc(10.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="Commissions Team (13:00–14:00) — Jane Stanbury">
+                <div class="ev-summary">Commissions Team</div>
+                <div class="ev-organizer">(Jane Stanbury)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(60.0000% + 3px); width: calc(10.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="Dissertation Supervision (14:00–15:00) — Morgan Campbell">
+                <div class="ev-summary">Dissertation Supervision</div>
+                <div class="ev-organizer">(Morgan Campbell)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(70.0000% + 3px); width: calc(20.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="Bill Murphy meeting (15:00–17:00) — Lisa Holdsworth">
+                <div class="ev-summary">Bill Murphy meeting</div>
+                <div class="ev-organizer">(Lisa Holdsworth)</div>
+            </div>
+            
             </div>
         </div>
         
@@ -499,10 +863,24 @@
                 <div class="grid-lines"><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div></div>
                 
             <div class="event-block" 
-                 style="left: calc(80.0000% + 3px); width: calc(10.0000% - 6px); background-color: #CE9E8D; border-color: #a87462; border-left-color: #8c5846;"
-                 title="Gabe / Pip meeting (online) (16:00–17:00) — Gabriel Rowland">
-                <div class="ev-summary">Gabe / Pip meeting (online)</div>
-                <div class="ev-organizer">(Gabriel Rowland)</div>
+                 style="left: calc(30.0000% + 3px); width: calc(10.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="Online meeting (11:00–12:00) — Rebecca Court">
+                <div class="ev-summary">Online meeting</div>
+                <div class="ev-organizer">(Rebecca Court)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(40.0000% + 3px); width: calc(10.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="PRISM (12:00–13:00) — Heather Selley">
+                <div class="ev-summary">PRISM</div>
+                <div class="ev-organizer">(Heather Selley)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(60.0000% + 3px); width: calc(10.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="Postdocs (often done by 14:30) (14:00–15:00) — Erin Raif">
+                <div class="ev-summary">Postdocs (often done by 14:30)</div>
+                <div class="ev-organizer">(Erin Raif)</div>
             </div>
             
             </div>
@@ -516,6 +894,34 @@
             <div class="room-timeline">
                 <div class="grid-lines"><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div></div>
                 
+            <div class="event-block" 
+                 style="left: calc(15.0000% + 3px); width: calc(15.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="booked for Penny (09:30–11:00) — Penny Andrews">
+                <div class="ev-summary">booked for Penny</div>
+                <div class="ev-organizer">(Penny Andrews)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(30.0000% + 3px); width: calc(10.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="BAG meeting (11:00–12:00) — Ben Silver">
+                <div class="ev-summary">BAG meeting</div>
+                <div class="ev-organizer">(Ben Silver)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(65.0000% + 3px); width: calc(15.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="hold for Penny (14:30–16:00) — Penny Andrews">
+                <div class="ev-summary">hold for Penny</div>
+                <div class="ev-organizer">(Penny Andrews)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(80.0000% + 3px); width: calc(10.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="APT (16:00–17:00) — Vanessa Schofield">
+                <div class="ev-summary">APT</div>
+                <div class="ev-organizer">(Vanessa Schofield)</div>
+            </div>
+            
             </div>
         </div>
         
@@ -527,6 +933,48 @@
             <div class="room-timeline">
                 <div class="grid-lines"><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div></div>
                 
+            <div class="event-block compact-event" 
+                 style="left: calc(15.0000% + 3px); width: calc(5.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="Pre-meeting Meeting RIDs (09:30–10:00) — John Elliott">
+                <div class="ev-summary">Pre-meeting Meeting RIDs</div>
+                
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(20.0000% + 3px); width: calc(20.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="MSc Engineering Geology Industry Advisory Board (10:00–12:00) — Ryan Kromer">
+                <div class="ev-summary">MSc Engineering Geology Industry Advisory Board</div>
+                <div class="ev-organizer">(Ryan Kromer)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(50.0000% + 3px); width: calc(10.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="ESSI ELT (13:00–14:00) — Judith Schneider">
+                <div class="ev-summary">ESSI ELT</div>
+                <div class="ev-organizer">(Judith Schneider)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(60.0000% + 3px); width: calc(10.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="Tutee Meetings (14:00–15:00) — Claire Gribben">
+                <div class="ev-summary">Tutee Meetings</div>
+                <div class="ev-organizer">(Claire Gribben)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(70.0000% + 3px); width: calc(10.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="Tutee Supervision (15:00–16:00) — Morgan Campbell">
+                <div class="ev-summary">Tutee Supervision</div>
+                <div class="ev-organizer">(Morgan Campbell)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(80.0000% + 3px); width: calc(10.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="PGR Board meeting ESEE 2028 (16:00–17:00) — Richard Baernthaler">
+                <div class="ev-summary">PGR Board meeting ESEE 2028</div>
+                <div class="ev-organizer">(Richard Baernthaler)</div>
+            </div>
+            
             </div>
         </div>
         
@@ -538,6 +986,41 @@
             <div class="room-timeline">
                 <div class="grid-lines"><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div></div>
                 
+            <div class="event-block" 
+                 style="left: calc(20.0000% + 3px); width: calc(10.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="Dynamics Group meeting (10:00–11:00) — Ashar Aslam">
+                <div class="ev-summary">Dynamics Group meeting</div>
+                <div class="ev-organizer">(Ashar Aslam)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(35.0000% + 3px); width: calc(10.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="Climate Launchpad (11:30–12:30) — Clare Martynski">
+                <div class="ev-summary">Climate Launchpad</div>
+                <div class="ev-organizer">(Clare Martynski)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(55.0000% + 3px); width: calc(15.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="Priestley Centre All Staff Meeting (13:30–15:00) — Louise Williams-Lewis">
+                <div class="ev-summary">Priestley Centre All Staff Meeting</div>
+                <div class="ev-organizer">(Louise Williams-Lewis)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(70.0000% + 3px); width: calc(10.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="Dale Fort Debrief (15:00–16:00) — Ruza Ivanovic">
+                <div class="ev-summary">Dale Fort Debrief</div>
+                <div class="ev-organizer">(Ruza Ivanovic)</div>
+            </div>
+            
+            <div class="event-block" 
+                 style="left: calc(80.0000% + 3px); width: calc(10.0000% - 6px); background-color: #185433; border-color: #227246; border-left-color: #34d399;"
+                 title="EEG Cluster Meeting (16:00–17:00) — Sjoerd de Ridder">
+                <div class="ev-summary">EEG Cluster Meeting</div>
+                <div class="ev-organizer">(Sjoerd de Ridder)</div>
+            </div>
+            
             </div>
         </div>
         
@@ -549,6 +1032,13 @@
             <div class="room-timeline">
                 <div class="grid-lines"><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div><div class="hour-grid-col"></div></div>
                 
+            <div class="event-block" 
+                 style="left: calc(15.0000% + 3px); width: calc(10.0000% - 6px); background-color: #8f1d24; border-color: #b82932; border-left-color: #ef4444;"
+                 title="Priestley team (09:30–10:30) — Shona Smith">
+                <div class="ev-summary">Priestley team</div>
+                <div class="ev-organizer">(Shona Smith)</div>
+            </div>
+            
             </div>
         </div>
         
