@@ -112,6 +112,7 @@
             align-items: center;
             margin-bottom: 14px;
             border-bottom: 2px solid #263547;
+            border-image: linear-gradient(90deg, #263547 0%, rgba(251, 191, 36, 0.55) 50%, #263547 100%) 1;
             padding-bottom: 12px;
             flex-shrink: 0;
         }
@@ -139,16 +140,16 @@
             font-weight: 600;
         }
         .clock {
-            background: #1a0f12;
-            border: 2px solid #991b1b;
+            background: #1a150e;
+            border: 2px solid #d97706;
             padding: 8px 24px;
             border-radius: 8px;
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
             font-size: clamp(28px, 1.95vw, 60px);
             font-weight: 700;
-            color: #fca5a5;
+            color: #fde047;
             line-height: 1.1;
-            box-shadow: inset 0 0 12px rgba(220, 38, 38, 0.25);
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.28), inset 0 0 12px rgba(217, 119, 6, 0.3);
         }
         .schedule-grid {
             flex: 1;
@@ -175,7 +176,7 @@
             padding-right: 18px;
             font-weight: 700;
             font-size: clamp(20px, 1.15vw, 35px);
-            color: #f87171;
+            color: #fbbf24;
             border-right: 2px solid #2f4156;
             background: #17212e;
         }
@@ -324,11 +325,40 @@
             left: var(--room-col-width);
             width: 0;
             background-color: #05080c;
-            opacity: 0.72;
+            opacity: 0.68;
             z-index: 1;
             pointer-events: none;
             display: none;
-            border-right: 2px dashed rgba(248, 113, 113, 0.45);
+        }
+        /* Golden Tinsel Current-Time Line */
+        .tinsel-time-marker {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 14px;
+            transform: translateX(-50%);
+            z-index: 5;
+            pointer-events: none;
+            display: none;
+            filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.85));
+            animation: tinsel-shimmer 2.6s ease-in-out infinite alternate;
+        }
+        .tinsel-star {
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 6;
+            filter: drop-shadow(0 0 5px rgba(253, 224, 71, 0.95));
+        }
+        .tinsel-strand {
+            display: block;
+            width: 14px;
+            height: 100%;
+        }
+        @keyframes tinsel-shimmer {
+            0%   { filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.75)); opacity: 0.92; }
+            100% { filter: drop-shadow(0 0 9px rgba(254, 240, 138, 1.0)); opacity: 1.0; }
         }
         .loading-overlay {
             flex: 1;
@@ -383,15 +413,17 @@
             document.getElementById('live-clock').innerText = `${hours}:${minutes}:${seconds}`;
 
             const shade = document.getElementById('past-time-shade');
+            const tinsel = document.getElementById('tinsel-time-marker');
             const roomsBody = document.getElementById('rooms-body');
 
-            if (!roomsBody || !shade) return;
+            if (!roomsBody || !shade || !tinsel) return;
 
             const labelWidth = getLabelColWidthPx();
             shade.style.left = `${labelWidth}px`;
 
             if (!IS_TARGET_TODAY) {
                 shade.style.display = 'none';
+                tinsel.style.display = 'none';
                 return;
             }
 
@@ -400,14 +432,19 @@
 
             if (currentDecimalHour <= START_HOUR) {
                 shade.style.display = 'none';
+                tinsel.style.display = 'none';
             } else if (currentDecimalHour >= END_HOUR) {
                 shade.style.display = 'block';
                 shade.style.width = `${timelineWidth}px`;
+                tinsel.style.display = 'block';
+                tinsel.style.left = `${labelWidth + timelineWidth}px`;
             } else {
                 const progressRatio = (currentDecimalHour - START_HOUR) / TOTAL_HOURS;
                 const offsetPx = progressRatio * timelineWidth;
                 shade.style.display = 'block';
                 shade.style.width = `${offsetPx}px`;
+                tinsel.style.display = 'block';
+                tinsel.style.left = `${labelWidth + offsetPx}px`;
             }
         }
 
@@ -617,7 +654,7 @@
                     <div class="sub">Tuesday, December 01, 2026</div>
                 </div>
                 <div class="header-right">
-                    <div class="generated-stamp">Generated at 10:05 on 01 December 2026</div>
+                    <div class="generated-stamp">Generated at 10:07 on 01 December 2026</div>
                     <div id="live-clock" class="clock">00:00:00</div>
                 </div>
             </div>
@@ -632,6 +669,20 @@
         </div>
         <div class="rooms-body" id="rooms-body">
             <div class="past-time-shade" id="past-time-shade"></div>
+            <div class="tinsel-time-marker" id="tinsel-time-marker" aria-hidden="true">
+                <svg class="tinsel-star" viewBox="0 0 24 24" width="22" height="22">
+                    <polygon points="12,1 15.1,8.2 23,9 17,14.2 18.8,22 12,17.8 5.2,22 7,14.2 1,9 8.9,8.2" fill="#fef08a" stroke="#d97706" stroke-width="1.2"/>
+                </svg>
+                <svg class="tinsel-strand" width="14" height="100%" preserveAspectRatio="none">
+                    <defs>
+                        <pattern id="gold-tinsel-pat" width="14" height="60" patternUnits="userSpaceOnUse">
+                            <line x1="7" y1="0" x2="7" y2="60" stroke="#fde047" stroke-width="2.4"/>
+                            <line x1="7" y1="0" x2="1" y2="5" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="0" x2="13" y2="5" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="3" x2="2" y2="7" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="3" x2="12" y2="7" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="6" x2="1" y2="11" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="6" x2="13" y2="11" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="9" x2="2" y2="13" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="9" x2="12" y2="13" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="12" x2="1" y2="17" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="12" x2="13" y2="17" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="15" x2="2" y2="19" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="15" x2="12" y2="19" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="18" x2="1" y2="23" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="18" x2="13" y2="23" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="21" x2="2" y2="25" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="21" x2="12" y2="25" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="24" x2="1" y2="29" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="24" x2="13" y2="29" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="27" x2="2" y2="31" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="27" x2="12" y2="31" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="30" x2="1" y2="35" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="30" x2="13" y2="35" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="33" x2="2" y2="37" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="33" x2="12" y2="37" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="36" x2="1" y2="41" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="36" x2="13" y2="41" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="39" x2="2" y2="43" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="39" x2="12" y2="43" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="42" x2="1" y2="47" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="42" x2="13" y2="47" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="45" x2="2" y2="49" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="45" x2="12" y2="49" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="48" x2="1" y2="53" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="48" x2="13" y2="53" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="51" x2="2" y2="55" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="51" x2="12" y2="55" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="54" x2="1" y2="59" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="54" x2="13" y2="59" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="57" x2="2" y2="61" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="57" x2="12" y2="61" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/>
+                        </pattern>
+                    </defs>
+                    <rect x="0" y="0" width="14" height="100%" fill="url(#gold-tinsel-pat)"/>
+                </svg>
+            </div>
             
         <div class="room-row">
             <div class="room-label">
